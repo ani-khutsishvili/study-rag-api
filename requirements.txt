@@ -1,0 +1,6 @@
+pypdf
+chromadb==1.5.9
+tokenizers==0.23.3
+google-genai
+python-dotenv
+fastapi[standard]

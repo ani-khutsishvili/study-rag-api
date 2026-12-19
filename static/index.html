@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study RAG API</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 860px; margin: 0 auto; padding: 28px 20px 56px; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 0.82rem; color: var(--muted); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .dot.ok { background: var(--ok); }
+    .dot.err { background: var(--err); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    label { display: block; font-size: 0.86rem; color: var(--muted); margin-bottom: 8px; }
+    textarea { width: 100%; min-height: 88px; resize: vertical; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 0.98rem; outline: none; }
+    textarea:focus { border-color: var(--accent); }
+    .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; flex-wrap: wrap; }
+    .hint { color: var(--muted); font-size: 0.82rem; }
+    .btn-row { display: flex; gap: 8px; }
+    button { border: none; border-radius: 8px; padding: 10px 18px; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+    button.primary { background: var(--accent); color: #082f49; }
+    button.primary:hover:not(:disabled) { background: #7dd3fc; }
+    button.secondary { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .hidden { display: none; }
+    .error-box { border-color: rgba(239, 68, 68, 0.6); color: #fecaca; background: rgba(127, 29, 29, 0.25); }
+    .answer-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .answer-title { font-size: 0.84rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .badge { font-size: 0.76rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    .badge.warn { border-color: rgba(245, 158, 11, 0.6); color: #fde68a; background: rgba(146, 64, 14, 0.25); }
+    .answer-body { font-size: 1rem; white-space: pre-wrap; }
+    .cite { display: inline-block; padding: 1px 7px; margin: 0 2px; border-radius: 6px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc; font-size: 0.82em; font-weight: 600; }
+    .sources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 12px; }
+    .source-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .source-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--accent); margin-bottom: 6px; font-weight: 600; }
+    .source-sim { color: var(--muted); font-weight: 500; }
+    .source-excerpt { margin: 0; font-size: 0.85rem; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Study RAG API</h1>
+        <p class="subtitle">Grounded Q&amp;A with page citations over your indexed PDF</p>
+      </div>
+      <div class="status-pill">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Checking API...</span>
+      </div>
+    </header>
+
+    <form class="card" id="askForm">
+      <label for="question">Ask a question about the document</label>
+      <textarea id="question" placeholder="Ask something covered in data/sample.pdf..." minlength="3" maxlength="1000" required></textarea>
+      <div class="actions">
+        <span class="hint">Enter to submit · Shift+Enter for new line</span>
+        <div class="btn-row">
+          <button type="button" class="secondary" id="clearBtn">Clear</button>
+          <button type="submit" class="primary" id="askBtn">Ask</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="card error-box hidden" id="errorBox"></div>
+
+    <section class="card hidden" id="resultSection">
+      <div class="answer-header">
+        <span class="answer-title">Answer</span>
+        <div>
+          <span class="badge warn hidden" id="refusedBadge">Out of document scope</span>
+          <span class="badge" id="modelBadge"></span>
+        </div>
+      </div>
+      <div class="answer-body" id="answerBody"></div>
+    </section>
+
+    <section class="card hidden" id="sourcesSection">
+      <span class="answer-title">Retrieved Sources (Top 4)</span>
+      <div class="sources-grid" id="sourcesGrid"></div>
+    </section>
+  </div>
+
+  <script>
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    const askForm = document.getElementById("askForm");
+    const questionEl = document.getElementById("question");
+    const askBtn = document.getElementById("askBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const errorBox = document.getElementById("errorBox");
+    const resultSection = document.getElementById("resultSection");
+    const refusedBadge = document.getElementById("refusedBadge");
+    const modelBadge = document.getElementById("modelBadge");
+    const answerBody = document.getElementById("answerBody");
+    const sourcesSection = document.getElementById("sourcesSection");
+    const sourcesGrid = document.getElementById("sourcesGrid");
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[ch]));
+    }
+
+    function formatAnswer(text) {
+      return escapeHtml(text).replace(/\[Page\s+(\d+(?:[\s,\u2013-]+\d+)*)\]/g, '<span class="cite">$&</span>');
+    }
+
+    async function loadHealth() {
+      try {
+        const res = await fetch("/health");
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+        statusDot.className = "dot ok";
+        statusText.textContent = `${data.chunks_indexed} chunks · ${data.pages_indexed} pages`;
+      } catch (err) {
+        statusDot.className = "dot err";
+        statusText.textContent = `Offline: ${err.message}`;
+      }
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove("hidden");
+    }
+
+    clearBtn.addEventListener("click", () => {
+      questionEl.value = "";
+      errorBox.classList.add("hidden");
+      resultSection.classList.add("hidden");
+      sourcesSection.classList.add("hidden");
+      questionEl.focus();
+    });
+
+    questionEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        askForm.requestSubmit();
+      }
+    });
+
+    askForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const question = questionEl.value.trim();
+      if (question.length < 3) { showError("Enter at least 3 characters."); return; }
+
+      errorBox.classList.add("hidden");
+      askBtn.disabled = true;
+      askBtn.textContent = "Thinking...";
+
+      try {
+        const res = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+
+        answerBody.innerHTML = formatAnswer(data.answer);
+        modelBadge.textContent = data.model;
+        refusedBadge.classList.toggle("hidden", !data.refused);
+        resultSection.classList.remove("hidden");
+
+        sourcesGrid.innerHTML = "";
+        for (const src of data.sources || []) {
+          const card = document.createElement("article");
+          card.className = "source-card";
+          card.innerHTML =
+            `<div class="source-meta"><span>Page ${escapeHtml(src.page)} · ${escapeHtml(src.source)}</span>` +
+            `<span class="source-sim">sim ${Number(src.similarity).toFixed(3)}</span></div>` +
+            `<p class="source-excerpt">${escapeHtml(src.excerpt)}</p>`;
+          sourcesGrid.appendChild(card);
+        }
+        sourcesSection.classList.toggle("hidden", !(data.sources && data.sources.length));
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        askBtn.disabled = false;
+        askBtn.textContent = "Ask";
+      }
+    });
+
+    loadHealth();
+  </script>
+</body>
+</html>

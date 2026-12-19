@@ -1,0 +1,209 @@
+{
+  "evaluated_at_utc": "2026-12-19 08:24:21",
+  "model": "gemini-3.8-flash",
+  "collection": "course_docs",
+  "pages_indexed": 30,
+  "chunks_indexed": 123,
+  "top_k": 4,
+  "with_llm": true,
+  "answerable_count": 8,
+  "hits_at_k": 6,
+  "hit_at_k_pct": 75.0,
+  "cited_answerable_count": 6,
+  "citation_rate_pct": 75.0,
+  "unanswerable_count": 2,
+  "unanswerable_refusal_count": 2,
+  "unanswerable_refusal_pct": 100.0,
+  "answerable_results": [
+    {
+      "id": "q1",
+      "question": "In Corollary 8.3, what is (V, o) analytically isomorphic to?",
+      "expected_pages": [
+        22
+      ],
+      "retrieved_pages": [
+        22,
+        16,
+        20,
+        23
+      ],
+      "top_similarity": 0.5315,
+      "hit_at_k": true,
+      "answer": "In Corollary 8.3, $(V,o)$ is analytically isomorphic to the hypersurface germ in Theorem 1.5, with the diagonal $\\mu_r$-action of that theorem [Page 22].",
+      "cited_pages": [
+        22
+      ],
+      "has_citation": true,
+      "refused": false
+    },
+    {
+      "id": "q2",
+      "question": "What is the coefficient of the strict transform of t = 0 on the covering chart?",
+      "expected_pages": [
+        23
+      ],
+      "retrieved_pages": [
+        23,
+        23,
+        28,
+        19
+      ],
+      "top_similarity": 0.4886,
+      "hit_at_k": true,
+      "answer": "The coefficient of the strict transform of $t = 0$ is $1/66$ [Page 23].",
+      "cited_pages": [
+        23
+      ],
+      "has_citation": true,
+      "refused": false
+    },
+    {
+      "id": "q3",
+      "question": "What value is obtained for Compl'(X, B; x) for the analytic germ?",
+      "expected_pages": [
+        24
+      ],
+      "retrieved_pages": [
+        24,
+        19,
+        24,
+        3
+      ],
+      "top_similarity": 0.389,
+      "hit_at_k": true,
+      "answer": "For the analytic germ, Compl\u2032(X, B; x) = 66 [Page 24].",
+      "cited_pages": [
+        24
+      ],
+      "has_citation": true,
+      "refused": false
+    },
+    {
+      "id": "q4",
+      "question": "In the proof of Theorem 1.4, the indices of non-klt complements of (X, B; x) are the indices of complements of which pair?",
+      "expected_pages": [
+        25
+      ],
+      "retrieved_pages": [
+        4,
+        7,
+        16,
+        24
+      ],
+      "top_similarity": 0.6711,
+      "hit_at_k": false,
+      "answer": "I couldn't find the answer to that in the provided document.",
+      "cited_pages": [],
+      "has_citation": false,
+      "refused": true
+    },
+    {
+      "id": "q5",
+      "question": "Why does \u03c8 restrict to a unit on the generic fiber of g?",
+      "expected_pages": [
+        26
+      ],
+      "retrieved_pages": [
+        26,
+        14,
+        26,
+        27
+      ],
+      "top_similarity": 0.4666,
+      "hit_at_k": true,
+      "answer": "$\\psi$ restricts to a unit on the proper, geometrically integral generic fiber of $g$ because the divisor $\\operatorname{div}\\psi$ is vertical over $T$ [Page 26].",
+      "cited_pages": [
+        26
+      ],
+      "has_citation": true,
+      "refused": false
+    },
+    {
+      "id": "q6",
+      "question": "How does the divisor S|F split over K' = C(U)?",
+      "expected_pages": [
+        27
+      ],
+      "retrieved_pages": [
+        25,
+        11,
+        26,
+        26
+      ],
+      "top_similarity": 0.4742,
+      "hit_at_k": false,
+      "answer": "I couldn't find the answer to that in the provided document.",
+      "cited_pages": [],
+      "has_citation": false,
+      "refused": true
+    },
+    {
+      "id": "q7",
+      "question": "After adjoining s with invariant coordinate s/ar, what ring is obtained for \u0393(U, OU)?",
+      "expected_pages": [
+        29
+      ],
+      "retrieved_pages": [
+        29,
+        23,
+        20,
+        6
+      ],
+      "top_similarity": 0.516,
+      "hit_at_k": true,
+      "answer": "After adjoining $s$ with the invariant coordinate $s/a^r$, the ring obtained is $\\Gamma(U, \\mathcal{O}_U) = \\mathbb{C}[x^{\\pm 1}, y^{\\pm 1}, (1 + x + y)^{-1}, s/a^r]$ [Page 29].",
+      "cited_pages": [
+        29
+      ],
+      "has_citation": true,
+      "refused": false
+    },
+    {
+      "id": "q8",
+      "question": "What is the title and journal of J. Moraga's 2024 paper listed in the references?",
+      "expected_pages": [
+        30
+      ],
+      "retrieved_pages": [
+        3,
+        30,
+        2,
+        24
+      ],
+      "top_similarity": 0.2567,
+      "hit_at_k": true,
+      "answer": "The title of J. Moraga's 2024 paper is \"Coregularity of Fano varieties,\" and it was published in the journal *Geom. Dedicata* [Page 30].",
+      "cited_pages": [
+        30
+      ],
+      "has_citation": true,
+      "refused": false
+    }
+  ],
+  "unanswerable_results": [
+    {
+      "id": "u1",
+      "question": "What is the closing stock price of Nvidia today?",
+      "refused": true,
+      "answer": "I couldn't find the answer to that in the provided document.",
+      "retrieved_pages": [
+        25,
+        23,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "u2",
+      "question": "How long should I bake a classic sourdough bread loaf?",
+      "refused": true,
+      "answer": "I couldn't find the answer to that in the provided document.",
+      "retrieved_pages": [
+        3,
+        29,
+        15,
+        29
+      ]
+    }
+  ]
+}

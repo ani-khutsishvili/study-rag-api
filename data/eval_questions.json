@@ -1,0 +1,16 @@
+{
+  "answerable": [
+    {"id": "q1", "question": "In Corollary 8.3, what is (V, o) analytically isomorphic to?", "expected_pages": [22]},
+    {"id": "q2", "question": "What is the coefficient of the strict transform of t = 0 on the covering chart?", "expected_pages": [23]},
+    {"id": "q3", "question": "What value is obtained for Compl'(X, B; x) for the analytic germ?", "expected_pages": [24]},
+    {"id": "q4", "question": "In the proof of Theorem 1.4, the indices of non-klt complements of (X, B; x) are the indices of complements of which pair?", "expected_pages": [25]},
+    {"id": "q5", "question": "Why does ψ restrict to a unit on the generic fiber of g?", "expected_pages": [26]},
+    {"id": "q6", "question": "How does the divisor S|F split over K' = C(U)?", "expected_pages": [27]},
+    {"id": "q7", "question": "After adjoining s with invariant coordinate s/ar, what ring is obtained for Γ(U, OU)?", "expected_pages": [29]},
+    {"id": "q8", "question": "What is the title and journal of J. Moraga's 2024 paper listed in the references?", "expected_pages": [30]}
+  ],
+  "unanswerable": [
+    {"id": "u1", "question": "What is the closing stock price of Nvidia today?"},
+    {"id": "u2", "question": "How long should I bake a classic sourdough bread loaf?"}
+  ]
+}
